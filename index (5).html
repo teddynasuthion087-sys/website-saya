@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Of Aksara — Perpustakaan Pribadi Muhamad Saepul Nurbahri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F7F3EC;
+      --bg-card: #FFFDF9;
+      --bg-subtle: #EFE9DE;
+      --bg-header: rgba(247, 243, 236, 0.9);
+      --bg-input: #F2ECE1;
+      --ink-primary: #231D19;
+      --ink-secondary: #5C524A;
+      --ink-muted: #85796E;
+      --accent-gold: #A87E3C;
+      --accent-gold-hover: #8F682D;
+      --accent-gold-soft: rgba(168, 126, 60, 0.14);
+      --accent-forest: #2F4F42;
+      --loaned-bg: #FDECEC;
+      --loaned-text: #A62626;
+      --loaned-border: #F2C4C4;
+      --avail-bg: #EAF5EE;
+      --avail-text: #22663E;
+      --avail-border: #BEE3CC;
+      --border-light: rgba(35, 29, 25, 0.11);
+      --shadow-soft: 0 10px 28px rgba(35, 29, 25, 0.05);
+      --shadow-hover: 0 18px 36px rgba(35, 29, 25, 0.10);
+      --glow-1: rgba(168, 126, 60, 0.08);
+      --glow-2: rgba(47, 79, 66, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg-paper: #141210;
+      --bg-card: #1D1A17;
+      --bg-subtle: #26221E;
+      --bg-header: rgba(20, 18, 16, 0.9);
+      --bg-input: #171412;
+      --ink-primary: #F3ECE0;
+      --ink-secondary: #C6B9A8;
+      --ink-muted: #938677;
+      --accent-gold: #D4A457;
+      --accent-gold-hover: #E2B56B;
+      --accent-gold-soft: rgba(212, 164, 87, 0.16);
+      --accent-forest: #7BA693;
+      --loaned-bg: rgba(190, 55, 55, 0.16);
+      --loaned-text: #F28B8B;
+      --loaned-border: rgba(190, 55, 55, 0.35);
+      --avail-bg: rgba(56, 142, 92, 0.16);
+      --avail-text: #7CD6A2;
+      --avail-border: rgba(56, 142, 92, 0.35);
+      --border-light: rgba(243, 236, 224, 0.11);
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.42);
+      --glow-1: rgba(212, 164, 87, 0.07);
+      --glow-2: rgba(123, 166, 147, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--glow-1) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, var(--glow-2) 0%, transparent 42%);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ink-primary);
+      color: var(--bg-paper);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .theme-toggle {
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-gold);
+      background: var(--bg-subtle);
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 24px 40px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 6vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      color: var(--accent-gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      color: var(--ink-secondary);
+      font-size: 1rem;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 9px 17px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-pill strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .controls-wrap {
+      max-width: 1180px;
+      margin: 12px auto 36px;
+      padding: 0 24px;
+    }
+
+    .controls-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    
+    
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-input);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px var(--accent-gold-soft);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--ink-primary);
+      color: var(--bg-paper);
+      border-color: var(--ink-primary);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 56px;
+    }
+
+    .shelf-section {
+      margin-bottom: 54px;
+      scroll-margin-top: 84px;
+    }
+
+    .shelf-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .shelf-category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-forest);
+      margin-bottom: 4px;
+    }
+
+    .shelf-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .shelf-count {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-gold);
+    }
+
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .book-author {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .book-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .book-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .status-available {
+      background: var(--avail-bg);
+      color: var(--avail-text);
+      border: 1px solid var(--avail-border);
+    }
+
+    .status-loaned {
+      background: var(--loaned-bg);
+      color: var(--loaned-text);
+      border: 1px solid var(--loaned-border);
+    }
+
+    .borrow-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .borrow-btn:hover:not(:disabled) {
+      background: var(--accent-gold);
+      color: #FFFFFF;
+      border-color: var(--accent-gold);
+    }
+
+    .borrow-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 52px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      color: var(--ink-secondary);
+      display: none;
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    .borrow-section {
+      max-width: 1180px;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+      scroll-margin-top: 84px;
+    }
+
+    .borrow-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .borrow-info h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .borrow-info p {
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .contact-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .wa-contact-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .borrow-note {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent-gold);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .borrow-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-input);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px var(--accent-gold-soft);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    
+    .btn-primary {
+      border: none;
+      background: var(--accent-gold);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gold-hover);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .preview-box {
+      margin-top: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      white-space: pre-line;
+    }
+
+    .feedback-msg {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--avail-text);
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    footer strong {
+      color: var(--ink-primary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    footer a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .borrow-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 46px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .form-grid,
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-title">Space Of Aksara</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navigasi Rak Buku">
+          <a href="#rak-cerita">Ruang Cerita</a>
+          <a href="#rak-pulih">Ruang Pulih</a>
+          <a href="#rak-pikiran">Ruang Pikiran</a>
+          <a href="#maktabah-ilmu">Maktabah Ilmu</a>
+          <a href="#rak-jiwa">Ruang Jiwa</a>
+          <a href="#form-pinjam">Pinjam Buku</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode gelap atau terang">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Mode Gelap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Perpustakaan Pribadi Muhamad Saepul Nurbahri</div>
+    <h1>Space Of Aksara</h1>
+    <p class="hero-tagline">“ruang kecil tempat kata-kata bertumbuh menjadi makna.”</p>
+    <p class="hero-desc">
+      Tempat buku, renungan, luka, doa, dan perjalanan pulang diri dipertemukan dalam satu ruang yang tenang.
+      Di sini, aksara bukan sekadar tulisan. Ia adalah pelukan untuk jiwa yang lelah, cahaya untuk hati yang redup,
+      dan rumah bagi mereka yang masih belajar memahami hidup.
+    </p>
+    <div class="social-row">
+      <a href="https://www.instagram.com/mhmdsaepulnb/" target="_blank" rel="noopener noreferrer" class="social-link">
+        Instagram: @mhmdsaepulnb
+      </a>
+      <a href="https://www.tiktok.com/@mhmdsaepul_nb" target="_blank" rel="noopener noreferrer" class="social-link">
+        TikTok: @mhmdsaepul_nb
+      </a>
+    </div>
+    <div class="stats-bar" id="statsBar"></div>
+  </section>
+
+  <section class="controls-wrap">
+    <div class="controls-box">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Cari judul buku, penulis, sinopsis, atau status peminjaman..."
+        aria-label="Cari buku"
+      />
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="filter-btn active" data-shelf="all">Semua Rak</button>
+        <button type="button" class="filter-btn" data-shelf="rak-cerita">Ruang Cerita &amp; Perasaan</button>
+        <button type="button" class="filter-btn" data-shelf="rak-pulih">Ruang Pulih</button>
+        <button type="button" class="filter-btn" data-shelf="rak-pikiran">Ruang Pikiran</button>
+        <button type="button" class="filter-btn" data-shelf="maktabah-ilmu">Maktabah Ilmu</button>
+        <button type="button" class="filter-btn" data-shelf="rak-jiwa">Ruang Jiwa</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div id="shelvesContainer"></div>
+    <div id="emptyState" class="empty-state">
+      <p>Tidak ada koleksi buku yang cocok dengan kata kunci atau filter rak yang dipilih.</p>
+    </div>
+  </main>
+
+  <section class="borrow-section" id="form-pinjam">
+    <div class="borrow-card">
+      <div class="borrow-info">
+        <div class="shelf-category">Layanan Peminjaman</div>
+        <h2>Ajukan Pinjam Buku</h2>
+        <p>
+          Ingin membaca salah satu koleksi yang tersedia di <strong>Space Of Aksara</strong>?
+          Pilih buku dari rak atau melalui formulir di samping, lalu kirim permintaan peminjaman
+          langsung ke WhatsApp pengelola atau salin ringkasannya.
+        </p>
+        <div class="contact-badges">
+          <a href="https://wa.me/62859106894131" target="_blank" rel="noopener noreferrer" class="wa-contact-box">
+            WhatsApp: 0859106894131
+          </a>
+        </div>
+        <div class="borrow-note">
+          Buku yang sedang dipinjam otomatis ditandai dan tidak dapat dipilih untuk permintaan pinjam baru sampai dikembalikan.
+        </div>
+      </div>
+
+      <form class="borrow-form" id="borrowForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="borrowerName">Nama Peminjam</label>
+            <input type="text" id="borrowerName" placeholder="Contoh: Raka" required />
+          </div>
+          <div class="form-field">
+            <label for="borrowDuration">Lama Pinjam (Hari)</label>
+            <input type="number" id="borrowDuration" min="1" max="30" value="7" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="bookSelect">Judul Buku Tersedia</label>
+          <select id="bookSelect" required></select>
+        </div>
+
+        <div class="form-field">
+          <label for="borrowNote">Catatan Tambahan (Opsional)</label>
+          <textarea id="borrowNote" rows="2" placeholder="Contoh: Rencana dibaca minggu ini, dijaga rapi."></textarea>
+        </div>
+
+        <div class="preview-box" id="messagePreview"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-primary" id="sendWaBtn">Kirim via WhatsApp</button>
+          <button type="button" class="btn-secondary" id="copyMsgBtn">Salin Teks Pesan</button>
+        </div>
+        <div class="feedback-msg" id="feedbackMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Space Of Aksara</strong> — Perpustakaan Pribadi <strong>Muhamad Saepul Nurbahri</strong></p>
+    <div class="footer-links">
+      <a href="https://wa.me/62859106894131" target="_blank" rel="noopener noreferrer">WhatsApp: 0859106894131</a>
+      <a href="https://www.instagram.com/mhmdsaepulnb/" target="_blank" rel="noopener noreferrer">Instagram: @mhmdsaepulnb</a>
+      <a href="https://www.tiktok.com/@mhmdsaepul_nb" target="_blank" rel="noopener noreferrer">TikTok: @mhmdsaepul_nb</a>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "62859106894131";
+
+    const LIBRARY_DATA = [
+      {
+        id: "rak-cerita",
+        category: "Novel & Sastra Emosional",
+        shelfName: 'Rak: "Ruang Cerita & Perasaan"',
+        books: [
+          {
+            title: "2726 MDPL",
+            author: "Nurwina Sari",
+            desc: "Kisah romansa persahabatan dan cinta dalam pendakian gunung yang menguji fisik dan perasaan.",
+            loanedTo: null
+          },
+          {
+            title: "0 MDPL",
+            author: "Nurwina Sari",
+            desc: "Kelanjutan kisah 2726 MDPL, tentang realita setelah turun gunung dan menghadapi kehidupan nyata.",
+            loanedTo: null
+          },
+          {
+            title: "Bagaimana Jika Tuhan Bilang Tidak?",
+            author: "Tinandrose",
+            desc: "Novel pengingat tentang keikhlasan dan berserah diri saat harapan dan doa belum dijawab.",
+            loanedTo: null
+          },
+          {
+            title: "23:53",
+            author: "Brian Khrisna",
+            desc: "Kumpulan tulisan emosional yang menemani malam-malam penuh overthinking, patah hati, dan kesepian.",
+            loanedTo: null
+          },
+          {
+            title: "Seporsi Mie Ayam Sebelum Mati",
+            author: "Brian Khrisna",
+            desc: "Cerita tentang luka, trauma, dan depresi yang dibalut dengan bahasa sehari-hari dan dark comedy.",
+            loanedTo: null
+          },
+          {
+            title: "Tentang Kamu",
+            author: "Tere Liye",
+            desc: "Perjalanan menelusuri kehidupan Sri Ningsih yang penuh kejutan, kesabaran, dan pelajaran hidup.",
+            loanedTo: null
+          },
+          {
+            title: "Janji",
+            author: "Tere Liye",
+            desc: "Petualangan tiga sekawan mencari ulama misterius untuk menunaikan sebuah janji masa lalu.",
+            loanedTo: null
+          },
+          {
+            title: "Pulang",
+            author: "Tere Liye",
+            desc: "Aksi pertarungan shadow economy yang dibalut dengan makna mendalam tentang arti pulang yang sesungguhnya.",
+            loanedTo: null
+          },
+          {
+            title: "Pergi",
+            author: "Tere Liye",
+            desc: 'Sekuel "Pulang", mengisahkan perjalanan Bujang menemukan jati diri, asal usul keluarga, dan tujuan hidup.',
+            loanedTo: null
+          },
+          {
+            title: "Pulang-Pergi",
+            author: "Tere Liye",
+            desc: "Petualangan menegangkan Bujang yang kembali dihadapkan pada ancaman global berpadu dengan kisah romansa.",
+            loanedTo: null
+          },
+          {
+            title: "Laut Bercerita",
+            author: "Leila S. Chudori",
+            desc: "Kisah pilu tentang persahabatan, cinta, dan pengkhianatan di masa pergerakan mahasiswa 1998.",
+            loanedTo: null
+          },
+          {
+            title: "Sisi Tergelap Surga",
+            author: "Brian Khrisna",
+            desc: "Mengupas realita kehidupan manusia yang penuh kesalahan, dosa, dan pencarian makna pengampunan.",
+            loanedTo: null
+          },
+          {
+            title: "Dompet Ayah Sepatu Ibu",
+            author: "J.S. Khairen",
+            desc: "Kisah keluarga yang hangat, menyentuh, dan mengingatkan pada perjuangan diam-diam orang tua.",
+            loanedTo: null
+          },
+          {
+            title: "Rindu",
+            author: "Tere Liye",
+            desc: "Perjalanan haji menggunakan kapal laut di masa lampau yang menyimpan banyak kisah tentang dosa dan kerinduan.",
+            loanedTo: null
+          },
+          {
+            title: "Bedebah Di Ujung Tanduk",
+            author: "Tere Liye",
+            desc: "Kisah Thomas si konsultan keuangan yang penuh intrik dan aksi berpacu melawan waktu.",
+            loanedTo: null
+          },
+          {
+            title: "Tanah Para Bandit",
+            author: "Tere Liye",
+            desc: "Kisah Padma dalam melatih fisik dan mentalnya yang berlatar di dunia para bandit dan kekuasaan.",
+            loanedTo: null
+          },
+          {
+            title: "Bandit Bandit Berkelas",
+            author: "Tere Liye",
+            desc: "Melanjutkan kisah shadow economy dengan konflik tingkat tinggi antar petinggi dunia gelap.",
+            loanedTo: null
+          },
+          {
+            title: "Bandung Menjelang Pagi",
+            author: "Brian Khrisna",
+            desc: "Kumpulan narasi patah hati dan kenangan yang mengambil latar dinginnya kota Bandung.",
+            loanedTo: null
+          },
+          {
+            title: "Bandung After Rain",
+            author: "Wella Neramala",
+            desc: "Romansa tentang pertemuan kembali, kenangan masa lalu, dan upaya menyembuhkan luka lama.",
+            loanedTo: null
+          }
+        ]
+      },
+      {
+        id: "rak-pulih",
+        category: "Healing, Patah Hati & Renungan Diri",
+        shelfName: 'Rak: "Ruang Pulih"',
+        books: [
+          {
+            title: "Kukira Obat Ternyata Patah Hati Terhebat",
+            author: "Ade Rima Miranti",
+            desc: "Perjalanan menerima bahwa seseorang yang dianggap penyembuh justru memberi luka baru.",
+            loanedTo: null
+          },
+          {
+            title: "Aku Kalah, Aku Merindukanmu!",
+            author: "Coretan Lena",
+            desc: "Ungkapan jujur tentang betapa sulitnya melupakan dan berdamai dengan rindu yang belum usai.",
+            loanedTo: null
+          },
+          {
+            title: "Untuk Satu Nama yang Sulit Ku Hapus",
+            author: "Rafi Ibadi",
+            desc: "Buku yang menemani proses move on dan mengikhlaskan seseorang yang membekas di hati.",
+            loanedTo: null
+          },
+          {
+            title: "Ayah, Ini Arahnya Kemana?",
+            author: "Khoirul Trian",
+            desc: "Renungan tentang kehilangan arah dan pencarian sosok pelindung dalam menghadapi kerasnya hidup.",
+            loanedTo: null
+          },
+          {
+            title: "Nak, Kamu Gapapa Kan?",
+            author: "Mas Koko Ganteng",
+            desc: "Dialog batin yang menghibur inner child dan memberikan pelukan hangat saat merasa gagal.",
+            loanedTo: "Hana"
+          },
+          {
+            title: "Tuhan Beri Aku Alasan Untuk Tidak Menyerah",
+            author: "Malik Al-Mughlis & Luqman Al-Hakim",
+            desc: "Motivasi spiritual agar tetap bertahan dan percaya pada rencana-Nya saat berada di titik terendah.",
+            loanedTo: null
+          },
+          {
+            title: "Tuhan Maaf Aku Kurang Bersyukur",
+            author: "Malik Al-Mughlis",
+            desc: "Pengingat lembut untuk melihat kembali nikmat-nikmat kecil yang sering terabaikan kala ditimpa ujian.",
+            loanedTo: null
+          },
+          {
+            title: "Dibalik Keresahan Ada Pesan Untukmu",
+            author: "Imam Mauludin",
+            desc: "Memaknai overthinking dan kecemasan sebagai sinyal untuk lebih dekat kepada Sang Pencipta.",
+            loanedTo: null
+          },
+          {
+            title: "Menangislah, Maka Engkau Akan Bahagia",
+            author: "Atiqah Nur Azizah & Margaretha Z",
+            desc: "Validasi bahwa bersedih itu wajar dan menangis adalah langkah pertama menuju kelegaan hati.",
+            loanedTo: null
+          },
+          {
+            title: "Segala Sesuatu Pasti Ada Waktunya",
+            author: "A.R. Shohibul Ulum",
+            desc: "Seni bersabar dan menyadari bahwa takdir bekerja di waktu yang paling tepat.",
+            loanedTo: null
+          },
+          {
+            title: "Baca Buku Ini Saat Engkau Patah Hati",
+            author: "Akata",
+            desc: "Pertolongan pertama pada luka batin untuk membantu menata kepingan hati yang hancur.",
+            loanedTo: null
+          },
+          {
+            title: "Berdamai dengan Takdir",
+            author: "Sony Adam",
+            desc: "Panduan meredam stres dan merawat batin agar bisa menerima skenario kehidupan dengan lapang dada.",
+            loanedTo: null
+          },
+          {
+                        title: "Berdamai dengan Masa Lalu",
+            author: "Asti Musmam",
+            desc: "Langkah-langkah psikologis untuk melepaskan beban masa lalu yang mengikat dan melangkah maju.",
+            loanedTo: null
+          },
+          {
+            title: "Ternyata Anak Pertama yang Penuh Luka Itu Aku",
+            author: "Delia Putri Muhadi",
+            desc: "Mengupas beban, tuntutan, dan rahasia luka yang sering dipikul sendirian oleh anak sulung.",
+            loanedTo: null
+          },
+          {
+            title: "Ibu, Aku Ga Sekuat Itu",
+            author: "Hello Bagas",
+            desc: "Surat terbuka yang mewakili perasaan rapuh seorang anak di tengah ekspektasi dunia.",
+            loanedTo: null
+          },
+          {
+            title: "Maafkan Bapak Ya, Nak",
+            author: "Hello Bagas",
+            desc: "Menggali perspektif seorang ayah, luka batin pengasuhan, dan proses memaafkan.",
+            loanedTo: null
+          },
+          {
+            title: "Jika Lukamu Sedalam Laut, Ikhlasmu Harus Seluas Langit",
+            author: "Patahan Ranting",
+            desc: "Motivasi puitis tentang membesarkan kapasitas hati agar mampu menampung kepedihan.",
+            loanedTo: null
+          },
+          {
+            title: "Tentang Luka yang Kusimpan Sendiri",
+            author: "Kopi Opi",
+            desc: "Teman bagi mereka yang terbiasa terlihat baik-baik saja di luar namun menyimpan banyak luka.",
+            loanedTo: null
+          },
+          {
+            title: "Hal Baik Berakhir Baik, Jika Buruk Itulah Terbaiknya",
+            author: "Kiki Mustafa",
+            desc: "Refleksi husnudzon kepada Allah, bahwa setiap akhir yang tak terduga tetap menyimpan kebaikan.",
+            loanedTo: null
+          }
+        ]
+      },
+      {
+        id: "rak-pikiran",
+        category: "Psikologi, Pengembangan Diri & Filosofi Hidup",
+        shelfName: 'Rak: "Ruang Pikiran"',
+        books: [
+          {
+            title: "Atomic Habits",
+            author: "James Clear",
+            desc: "Panduan revolusioner mengubah hidup melalui kebiasaan-kebiasaan kecil yang konsisten setiap hari.",
+            loanedTo: "Fajar"
+          },
+          {
+            title: "The Art of Stoicism",
+            author: "Adora Kinara",
+            desc: "Pengenalan filosofi Teras (Stoik) untuk hidup lebih tenang, fokus pada apa yang bisa dikontrol.",
+            loanedTo: null
+          },
+          {
+            title: "Dark Psychology",
+            author: "Novita WD",
+            desc: "Mengungkap taktik manipulasi, cuci otak, dan persuasi gelap agar kita bisa membentengi diri.",
+            loanedTo: null
+          },
+          {
+            title: "The Principles of Power",
+            author: "Dion Yulianto",
+            desc: "Merangkum strategi meraih kekuasaan, pengaruh, dan membaca dinamika sosial di sekitar kita.",
+            loanedTo: null
+          },
+          {
+            title: "The Psychology of Money",
+            author: "Morgan Housel",
+            desc: "Pelajaran penting tentang uang, keserakahan, dan bagaimana psikologi memengaruhi kesuksesan finansial.",
+            loanedTo: null
+          },
+          {
+            title: "Man’s Search for Meaning",
+            author: "Viktor E. Frankl",
+            desc: "Kisah nyata psikiater yang selamat dari kamp konsentrasi Nazi dan menemukan makna hidup penderitaan.",
+            loanedTo: null
+          },
+          {
+            title: "Sejarah Filsafat Islam",
+            author: "Dr. T.J. de Boer",
+            desc: "Penelusuran historis tentang lahirnya pemikiran filsafat di dunia Islam dan tokoh-tokoh besarnya.",
+            loanedTo: "Hana"
+          },
+          {
+            title: "It's Bad or Good Habits",
+            author: "Sabrina Ara",
+            desc: "Panduan praktis mengidentifikasi kebiasaan buruk dan membangun sistem untuk menggantinya.",
+            loanedTo: null
+          },
+          {
+            title: "Slow Living",
+            author: "Sabrina Ara",
+            desc: "Seni menikmati hidup yang perlahan, sadar (mindful), dan lepas dari budaya ketergesa-gesaan.",
+            loanedTo: null
+          }
+        ]
+      },
+      {
+        id: "maktabah-ilmu",
+        category: "Islam, Tauhid & Fiqih",
+        shelfName: 'Rak: "Maktabah Ilmu"',
+        books: [
+          {
+            title: "Kitab Tauhid",
+            author: "Muhammad bin Abdul Wahhab At-Tamimi",
+            desc: "Buku rujukan utama tentang kemurnian akidah, mengesakan Allah, dan bahaya syirik.",
+            loanedTo: null
+          },
+          {
+            title: "221 Kesalahan dalam Shalat",
+            author: "Abdul Aziz bin Nashir Al-Musainid",
+            desc: "Evaluasi gerakan dan bacaan shalat yang sering keliru agar ibadah menjadi lebih sempurna.",
+            loanedTo: null
+          },
+          {
+            title: "40 Manfaat Sholat Berjamaah",
+            author: "Syaikh Abu Abdillah Musnid Al-Qahtani",
+            desc: "Motivasi spiritual yang mengupas keutamaan dan pahala besar mendirikan shalat berjamaah.",
+            loanedTo: null
+          },
+          {
+            title: "Makna Ayat Puasa",
+            author: "Adi Hidayat",
+            desc: "Tafsir dan penjelasan mendalam tentang ayat-ayat Al-Qur'an yang berkaitan dengan ibadah puasa.",
+            loanedTo: null
+          },
+          {
+            title: "Islam Is Me",
+            author: "Felix Y. Siauw",
+            desc: "Membangun kebanggaan akan identitas keislaman dan memahami ajaran Islam sebagai solusi hidup.",
+            loanedTo: null
+          },
+          {
+            title: "Buku Catatan Penuntut Ilmu",
+            author: "Adi Hidayat",
+            desc: "Adab, tata cara, dan nasihat penting bagi siapa saja yang sedang menempuh jalan mencari ilmu agama.",
+            loanedTo: null
+          },
+          {
+            title: "Kumpulan Sholat Sunnah dan Keutamaannya",
+            author: "Dr. Said bin Ali bin Wahf Al-Qahtani",
+            desc: "Panduan komprehensif mengamalkan berbagai shalat sunnah dalam kehidupan sehari-hari.",
+            loanedTo: null
+          },
+          {
+            title: "At-Taisir",
+            author: "Adi Hidayat",
+            desc: "Metode revolusioner dan sistematis untuk menghafal Al-Qur'an dengan mudah dan menyenangkan.",
+            loanedTo: null
+          },
+          {
+            title: "Sirah Nabawiyah",
+            author: "Syaikh Shafiyyurrahman Al-Mubarakfuri",
+            desc: "Rekaman sejarah perjalanan hidup Nabi Muhammad ﷺ yang paling shahih.",
+            loanedTo: null
+          },
+          {
+            title: "Sifat Shalat Nabi",
+            author: "Syaikh Muhammad Nashiruddin Al-Albani",
+            desc: "Menuntun tata cara shalat yang benar-benar sesuai dengan tuntunan dan praktik Rasulullah ﷺ.",
+            loanedTo: null
+          },
+          {
+            title: "Biografi Abu Bakar Ash-Shiddiq",
+            author: "Dr. Ali Muhammad Ash-Shallabi",
+            desc: "Kisah hidup sahabat terdekat Nabi, keteguhannya dalam iman, dan perannya sebagai Khalifah pertama.",
+            loanedTo: null
+          },
+          {
+            title: "Biografi Utsman bin Affan",
+            author: "Dr. Ali Muhammad Ash-Shallabi",
+            desc: "Sejarah Khalifah ketiga yang dermawan dan jasanya menyusun mushaf Al-Qur'an.",
+            loanedTo: null
+          },
+          {
+            title: "The Power Habits of Rasulullah ﷺ",
+            author: "Ummi Dilla",
+            desc: "Meneladani kebiasaan sehari-hari Nabi yang produktif, sehat, dan penuh berkah.",
+            loanedTo: null
+          }
+        ]
+      },
+      {
+        id: "rak-jiwa",
+        category: "Tasawuf, Hikmah & Kedekatan dengan Allah",
+        shelfName: 'Rak: "Ruang Jiwa"',
+        books: [
+          {
+            title: "Allah, Beri Aku Kesempatan",
+            author: "Handy Bonny",
+            desc: "Nasihat untuk kembali kepada-Nya, memohon ampunan, dan memperbaiki diri sebelum terlambat.",
+            loanedTo: null
+          },
+          {
+            title: "Mahfudzat",
+            author: "Rene Islam",
+            desc: "Kumpulan kata mutiara, pepatah Arab, dan hikmah klasik yang memotivasi dan mencerahkan jiwa.",
+            loanedTo: null
+          },
+          {
+            title: "Self Healing with Qur'an",
+            author: "Ummu Kalsum LQT",
+            desc: "Menyembuhkan luka batin, kecemasan, dan kesedihan menggunakan ayat-ayat suci Al-Qur'an.",
+            loanedTo: null
+          },
+          {
+            title: "Tanpa Cinta Semua Ibadah Hanyalah Beban dan Masalah",
+            author: "Handy Bonny, M. Rijal, & Fahmi Zulfikar",
+            desc: "Mengubah perspektif ibadah dari sekadar kewajiban menjadi ekspresi cinta kepada Ilahi.",
+            loanedTo: null
+          },
+          {
+            title: "Fihi Ma Fihi",
+            author: "Maulana Jalaluddin Rumi",
+            desc: "Mahakarya sufisme berisi ceramah, renungan, dan dialog Rumi tentang hakikat penciptaan dan cinta Ilahi.",
+            loanedTo: null
+          },
+          {
+            title: "Agar Disayang dan Menjadi Kekasih Allah",
+            author: "Syekh Abdul Qadir Al-Jailani",
+            desc: "Petunjuk spiritual dari sulthanul auliya untuk membersihkan hati dan mendekat pada Allah.",
+            loanedTo: null
+          },
+          {
+            title: "Kitab At-Tanwir",
+            author: "Ibnu Athaillah As-Sakandari",
+            desc: "Panduan untuk menyerahkan pengaturan hidup kepada Allah (Taqdir) dan menghilangkan kegelisahan batin.",
+            loanedTo: null
+          },
+          {
+            title: "Beyond The Inspiration",
+            author: "Felix Y. Siauw",
+            desc: "Sejarah kegemilangan Islam masa lalu yang disajikan untuk membangkitkan inspirasi.",
+            loanedTo: null
+          },
+          {
+            title: "Semesta Cinta Jalaludin Rumi",
+            author: "Akhyar Maulidin",
+            desc: "Membedah pemikiran Rumi tentang cinta universal yang menghubungkan hamba dengan Sang Pencipta.",
+            loanedTo: null
+          }
+        ]
+      }
+    ];
+
+    const statsBar = document.getElementById("statsBar");
+    const shelvesContainer = document.getElementById("shelvesContainer");
+    const searchInput = document.getElementById("searchInput");
+    const filterRow = document.getElementById("filterRow");
+    const emptyState = document.getElementById("emptyState");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    const bookSelect = document.getElementById("bookSelect");
+    const borrowerName = document.getElementById("borrowerName");
+    const borrowDuration = document.getElementById("borrowDuration");
+    const borrowNote = document.getElementById("borrowNote");
+    const messagePreview = document.getElementById("messagePreview");
+    const sendWaBtn = document.getElementById("sendWaBtn");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    let activeShelf = "all";
+    let searchQuery = "";
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem("aksara_theme", theme);
+      } catch (_) {}
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Mode Terang";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Mode Gelap";
+      }
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStats() {
+      const allBooks = LIBRARY_DATA.flatMap(s => s.books);
+      const totalBooks = allBooks.length;
+      const loanedBooks = allBooks.filter(b => b.loanedTo).length;
+      const availableBooks = totalBooks - loanedBooks;
+
+      statsBar.innerHTML = `
+        <div class="stat-pill"><strong>${LIBRARY_DATA.length}</strong> Rak Tematik</div>
+        <div class="stat-pill"><strong>${totalBooks}</strong> Total Koleksi</div>
+        <div class="stat-pill"><strong>${availableBooks}</strong> Tersedia</div>
+        <div class="stat-pill"><strong>${loanedBooks}</strong> Sedang Dipinjam</div>
+      `;
+    }
+
+    function populateBookSelect(selectedTitle = "") {
+      const available = [];
+      LIBRARY_DATA.forEach(shelf => {
+        shelf.books.forEach(book => {
+          if (!book.loanedTo) {
+            available.push(book);
+          }
+        });
+      });
+
+      bookSelect.innerHTML = available
+        .map(b => `<option value="${escapeHtml(b.title)}">${escapeHtml(b.title)} — ${escapeHtml(b.author)}</option>`)
+        .join("");
+
+      if (selectedTitle && available.some(b => b.title === selectedTitle)) {
+        bookSelect.value = selectedTitle;
+      }
+      updatePreview();
+    }
+
+    function buildMessageText() {
+      const nama = borrowerName.value.trim() || "[Nama Kamu]";
+      const judul = bookSelect.value || "[Judul Buku]";
+      const durasi = borrowDuration.value || "7";
+      const catatan = borrowNote.value.trim();
+
+      let msg = `Halo Space Of Aksara, saya ${nama} ingin mengajukan peminjaman buku "${judul}" selama ±${durasi} hari.`;
+      if (catatan) {
+        msg += `\nCatatan: ${catatan}`;
+      }
+      return msg;
+    }
+
+    function updatePreview() {
+      messagePreview.textContent = buildMessageText();
+    }
+
+    function renderShelves() {
+      const q = searchQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      const html = LIBRARY_DATA.filter(shelf => activeShelf === "all" || shelf.id === activeShelf)
+        .map(shelf => {
+          const filteredBooks = shelf.books.filter(book => {
+            if (!q) return true;
+            const statusText = book.loanedTo
+              ? `dipinjam ${book.loanedTo.toLowerCase()}`
+              : "tersedia";
+            return (
+              book.title.toLowerCase().includes(q) ||
+              book.author.toLowerCase().includes(q) ||
+              book.desc.toLowerCase().includes(q) ||
+              statusText.includes(q)
+            );
+          });
+
+          if (filteredBooks.length === 0) return "";
+          visibleCount += filteredBooks.length;
+
+          const cardsHtml = filteredBooks
+            .map(book => {
+              const isLoaned = Boolean(book.loanedTo);
+              const badge = isLoaned
+                ? `<span class="status-badge status-loaned">Sedang dipinjam ${escapeHtml(book.loanedTo)}</span>`
+                : `<span class="status-badge status-available">Tersedia</span>`;
+
+              const actionBtn = isLoaned
+                ? `<button type="button" class="borrow-btn" disabled>Dipinjam</button>`
+                : `<button type="button" class="borrow-btn" data-book="${escapeHtml(book.title)}">Pinjam Buku</button>`;
+
+              return `
+                <article class="book-card">
+                  <div>
+                    <h3 class="book-title">${escapeHtml(book.title)}</h3>
+                    <div class="book-author">${escapeHtml(book.author)}</div>
+                  </div>
+                  <p class="book-desc">${escapeHtml(book.desc)}</p>
+                  <div class="book-footer">
+                    ${badge}
+                    ${actionBtn}
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          return `
+            <section class="shelf-section" id="${shelf.id}">
+              <div class="shelf-header">
+                <div>
+                  <div class="shelf-category">${escapeHtml(shelf.category)}</div>
+                  <h2 class="shelf-title">${escapeHtml(shelf.shelfName)}</h2>
+                </div>
+                <span class="shelf-count">${filteredBooks.length} judul</span>
+              </div>
+              <div class="books-grid">
+                ${cardsHtml}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      shelvesContainer.innerHTML = html;
+      emptyState.classList.toggle("show", visibleCount === 0);
+    }
+
+    shelvesContainer.addEventListener("click", e => {
+      const btn = e.target.closest(".borrow-btn[data-book]");
+      if (!btn) return;
+      const chosenTitle = btn.getAttribute("data-book");
+      populateBookSelect(chosenTitle);
+      feedbackMsg.textContent = `Buku "${chosenTitle}" dipilih ke formulir peminjaman.`;
+      document.getElementById("form-pinjam").scrollIntoView({ behavior: "smooth" });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderShelves();
+    });
+
+    filterRow.addEventListener("click", e => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeShelf = btn.dataset.shelf;
+      renderShelves();
+    });
+
+    [borrowerName, borrowDuration, bookSelect, borrowNote].forEach(el => {
+      el.addEventListener("input", updatePreview);
+      el.addEventListener("change", updatePreview);
+    });
+
+    sendWaBtn.addEventListener("click", () => {
+      const text = encodeURIComponent(buildMessageText());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+      feedbackMsg.textContent = `Membuka WhatsApp ke ${WHATSAPP_NUMBER} dengan pesan permintaan pinjam buku.`;
+    });
+
+    copyMsgBtn.addEventListener("click", async () => {
+      const text = buildMessageText();
+      try {
+        await navigator.clipboard.writeText(text);
+        feedbackMsg.textContent = "Teks pesan peminjaman berhasil disalin ke clipboard.";
+      } catch (_) {
+        feedbackMsg.textContent = "Silakan salin teks pesan langsung dari kotak pratinjau di atas.";
+      }
+    });
+    
+        let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem("aksara_theme") || "light";
+    } catch (_) {}
+    applyTheme(savedTheme);
+    renderStats();
+    renderShelves();
+    populateBookSelect();
+  </script>
+</body>
+</html>
